@@ -114,13 +114,10 @@ flutter pub get
 flutter run --dart-define=TMDB_KEY=your_api_key_here
 ```
 
-> Never commit your real API key to GitHub. Use `--dart-define` as shown above.
 
 ---
 
 ## Screenshots
-
-Add your screenshots in a `screenshots/` folder and link them here:
 
 ```markdown
 ![Login](screenshots/login.png)
