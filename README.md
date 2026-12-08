@@ -224,5 +224,5 @@ flutter run --dart-define=TMDB_KEY=your_api_key_here
 ## Author
 
 **Mouad**  
-Engineering Student at ENSA Fès  
-Interested in Software Engineering, Mobile Development and Artificial Intelligence.
+ 
+
