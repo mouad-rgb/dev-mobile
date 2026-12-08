@@ -1,154 +1,228 @@
-# Dev Mobile
+# 📱 Mobile Development
 
-Mobile development projects built while learning Android and Flutter at ENSA Fès.
+Mobile development projects built while learning Android and Flutter at **ENSA Fès**.
 
-| Project | Tech | Description |
-|---------|------|-------------|
-| [calculator](./calculator) | Android Studio, Java, XML | Login + standard / scientific calculator + function grapher |
-| [movie_app](./movie_app) | Flutter, Dart | Movie discovery app (TMDB) with accounts and a personal watchlist |
+## Projects
+
+| Project | Technologies | Description |
+|---|---|---|
+| [Calculator](./calculator) | Android, Java, XML | Login screen, standard and scientific calculator, and mathematical function grapher. |
+| [Movie App](./movie_app) | Flutter, Dart | Movie discovery application using TMDB, with user accounts and personal watchlists. |
 
 ---
 
-## 1. Calculator (Android / Java)
+# 1. Calculator (Android / Java)
 
-An Android calculator inspired by the Windows calculator, with a login screen and a graph mode.
+An Android calculator inspired by the Windows Calculator, featuring a login screen, standard and scientific calculation modes, and a mathematical function grapher.
 
-### Screens
+## Features
 
-| Screen | File | What it does |
-|--------|------|--------------|
-| Login | `login.java` / `login.xml` | Username + password form. Opens the calculator when the credentials are correct. |
-| Calculator | `MainActivity.java` / `activity_calculator.xml` | Display, operation line and button grid. Switch between **Standard** and **Scientifique** from the options menu. |
-| Graph | `GraphicActivity.java` / `activity_graph.xml` | Type a formula in `x` (for example `sin(x)`, `x^3 - 2x`, `1/x`), press **Tracer** to draw it, and zoom in or out with `+` / `-`. |
+- **Standard calculator:** Addition, subtraction, multiplication, division, powers, percentages and more.
+- **Scientific calculator:** Trigonometric functions, logarithms, factorials, constants and advanced operations.
+- **Function grapher:** Plot mathematical expressions such as `sin(x)`, `x^3 - 2x` and `1/x`.
+- **Login system:** Username and password validation.
+- **Error handling:** Handles division by zero, invalid logarithms, negative square roots and invalid factorials.
+- **Graph interaction:** Zoom in and out using dedicated buttons.
 
-### Features
-- Operations: `+`, `−`, `×`, `÷`, `x^y`, `%`, `1/x`, `x²`, `√x`
-- Editing: `C`, `CE`, backspace, decimal comma
-- Scientific mode: `sin`, `cos`, `tan`, `log`, `ln`, `π`, `e`, `abs`, `n!`
-- Trigonometric functions in the calculator work in **degrees**
-- Error handling for division by zero, negative square roots, invalid `log` / `ln` and invalid factorials
-- Graph mode with a custom expression parser (`ExpressionParser.java`) and a custom drawing view (`CurveView.java`); the graph works in **radians**
+## Screens
 
-### Tech
+| Screen | File | Description |
+|---|---|---|
+| Login | `login.java` / `login.xml` | Username and password form. Opens the calculator after successful validation. |
+| Calculator | `MainActivity.java` / `activity_calculator.xml` | Calculator interface with operation display and button grid. Switch between Standard and Scientific modes through the options menu. |
+| Graph | `GraphicActivity.java` / `activity_graph.xml` | Enter a mathematical expression and press Tracer to draw its curve. Supports zooming. |
+
+## Calculator Operations
+
+**Standard mode**
+- `+`, `−`, `×`, `÷`
+- `x^y`, `%`, `1/x`, `x²`, `√x`
+- Clear, clear entry, backspace and decimal separator.
+
+**Scientific mode**
+- `sin`, `cos`, `tan`
+- `log`, `ln`
+- `π`, `e`, `abs`, `n!`
+
+**Angle conventions:**
+- Calculator trigonometric functions use degrees.
+- Graph expressions use radians.
+
+## Technologies
+
 - Java 11
+- Android Studio
 - XML layouts (ConstraintLayout, LinearLayout)
 - Material Components
-- `minSdk 29`, `targetSdk 37`
+- Minimum SDK: 29
+- Target SDK: 37
 
-### Project structure
-```
+## Project Structure
+
+```text
 calculator/app/src/main/
 ├── java/com/example/myapplication/
-│   ├── login.java              # login screen
-│   ├── MainActivity.java       # calculator logic
-│   ├── GraphicActivity.java    # graph screen
-│   ├── CurveView.java          # custom View that draws the curve
-│   └── ExpressionParser.java   # parses formulas like "sin(x)^2 + 1"
+│   ├── login.java
+│   ├── MainActivity.java
+│   ├── GraphicActivity.java
+│   ├── CurveView.java
+│   └── ExpressionParser.java
 └── res/
-    ├── layout/                 # login.xml, activity_calculator.xml, activity_graph.xml
-    ├── menu/main_menu.xml      # Standard / Scientifique / Graphique
-    └── values/                 # colors, strings, themes
+    ├── layout/
+    ├── menu/
+    │   └── main_menu.xml
+    └── values/
 ```
 
-### Run
-1. Open the `calculator` folder in Android Studio
-2. Wait for the Gradle sync to finish
-3. Run the app on an emulator or a physical device
-4. Log in with `admin` / `1234`
+- `MainActivity.java`: Calculator logic.
+- `GraphicActivity.java`: Graph screen logic.
+- `CurveView.java`: Custom Android View responsible for drawing curves.
+- `ExpressionParser.java`: Parses mathematical expressions such as `sin(x)^2 + 1`.
 
 ## Screenshots
 
-| Login |
-|---|
-| ![Login](screenshots/login.png) |
+| Login | Menu |
+|:---:|:---:|
+| ![Login](screenshots/login.png) | ![Menu](screenshots/menu.png) |
 
-| STANDART | SCIENTIFIQUE | GRAPHIQUE |
-|---|---|---|
-| ![standart](screenshots/standart.png) | ![scientifique](screenshots/scientifique.png) | ![graphique](screenshots/graphique.png) |
+| Standard | Scientific | Graph |
+|:---:|:---:|:---:|
+| ![Standard](screenshots/standart.png) | ![Scientific](screenshots/scientifique.png) | ![Graph](screenshots/graphique.png) |
 
-Menu:
+## Run the Project
 
-![Menu](screenshots/menu.png)
+1. Open the `calculator` folder in Android Studio.
+2. Wait for Gradle synchronization to finish.
+3. Run the application on an emulator or physical Android device.
+4. Use the following demo credentials:
+
+   - **Username:** `admin`
+   - **Password:** `1234`
 
 ---
 
-## 2. Movie App (Flutter)
+# 2. Movie App (Flutter / Dart)
 
-A movie app that shows popular movies from [The Movie Database (TMDB)](https://www.themoviedb.org/), with local user accounts and a personal "to watch" list.
+A movie discovery application that displays popular movies using the [TMDB API](https://www.themoviedb.org/), with local user accounts and personalized watchlists.
 
-### Screens
+## Features
 
-| Screen | File | What it does |
-|--------|------|--------------|
-| Login | `login_screen.dart` | Email and password with validation. Link to registration. |
-| Register | `register_screen.dart` | Name, email and password with validation. |
-| Main shell | `main_shell.dart` | App bar, side drawer (user name, email, initials avatar, logout) and bottom navigation between *Découvrir* and *À voir*. |
-| Home (Découvrir) | `home_screen.dart` | "Films populaires" wheel at the top, genre dropdown, 2-column movie grid with infinite scroll, loading and error states with a retry button. |
-| Watchlist (À voir) | `watchlist_screen.dart` | List of saved movies. Mark a movie as watched or remove it. |
+- **User authentication:** Register, log in and log out.
+- **Session persistence:** Stay logged in between application launches.
+- **Movie discovery:** Browse popular movies from TMDB in French.
+- **Genre filtering:** Filter movies by their genres.
+- **Infinite scrolling:** Automatically load additional movie pages while scrolling.
+- **Personal watchlist:** Add or remove movies from your watchlist.
+- **Watched status:** Mark saved movies as watched.
+- **Animated interface:** Animated movie cards and a scrolling wheel featuring the 15 most popular movies.
+- **Account management:** Each account has its own watchlist.
 
-### Features
-- Register, log in and log out. The session is kept between launches.
-- Popular movies from TMDB (French language)
-- Filter movies by genre
-- Infinite scroll (loads more pages as you scroll)
-- Add or remove a movie from your watchlist with the bookmark button on each card
-- A separate watchlist for each account
-- Animated movie cards and a scrolling wheel of the top 15 popular movies
+## Screens
 
-### Tech
-- Flutter / Dart
-- State management: `provider`
-- Network: `http`
-- Images: `cached_network_image`
-- Local storage: `shared_preferences` (accounts and watchlists)
-- Password hashing: `crypto` (SHA-256)
+| Screen | File | Description |
+|---|---|---|
+| Login | `login_screen.dart` | Email and password fields with validation and registration link. |
+| Register | `register_screen.dart` | Registration form with name, email and password validation. |
+| Main Shell | `main_shell.dart` | App bar, navigation drawer, user information, logout and bottom navigation. |
+| Home | `home_screen.dart` | Popular movies, genre filtering, movie grid, infinite scrolling and loading/error states. |
+| Watchlist | `watchlist_screen.dart` | Displays saved movies, with options to mark them as watched or remove them. |
 
-> Accounts are stored **locally on the device** for learning purposes. This is not a real authentication system.
+## Technologies
 
-### Project structure
+- **Framework:** Flutter
+- **Language:** Dart
+- **State management:** Provider
+- **API requests:** HTTP
+- **Image loading and caching:** Cached Network Image
+- **Local storage:** Shared Preferences
+- **Password hashing:** Crypto (SHA-256)
+
+> **Note:** User accounts and watchlists are stored locally on the device for learning purposes. This project does not implement production-grade authentication or secure server-side account management.
+
+## Project Structure
+
+```text
+movie_app/
+└── lib/
+    ├── main.dart
+    ├── core/
+    │   ├── api_service.dart
+    │   └── constants.dart
+    ├── models/
+    │   ├── movie.dart
+    │   ├── genre.dart
+    │   ├── user.dart
+    │   └── watch_item.dart
+    ├── providers/
+    │   ├── auth_provider.dart
+    │   └── watchlist_provider.dart
+    ├── services/
+    │   ├── auth_service.dart
+    │   └── watchlist_service.dart
+    ├── screens/
+    │   ├── login_screen.dart
+    │   ├── register_screen.dart
+    │   ├── main_shell.dart
+    │   ├── home_screen.dart
+    │   └── watchlist_screen.dart
+    └── widgets/
+        ├── movie_card.dart
+        ├── genre_dropdown.dart
+        └── popular_wheel.dart
 ```
-movie_app/lib/
-├── main.dart                  # providers + AuthGate (login or app)
-├── core/
-│   ├── api_service.dart       # TMDB requests (popular, by genre, genres)
-│   └── constants.dart         # base URLs and API key
-├── models/                    # movie.dart, genre.dart, user.dart, watch_item.dart
-├── providers/                 # auth_provider.dart, watchlist_provider.dart
-├── services/                  # auth_service.dart, watchlist_service.dart
-├── screens/                   # login, register, main_shell, home, watchlist
-└── widgets/                   # movie_card, genre_dropdown, popular_wheel
-```
 
-### Run
-1. Get a free API key from [TMDB](https://www.themoviedb.org/settings/api)
-2. Run the app with your key:
+- `main.dart`: Initializes providers and the authentication gate.
+- `api_service.dart`: Handles TMDB API requests.
+- `providers/`: Manages authentication and watchlist state.
+- `services/`: Handles local authentication and watchlist operations.
+- `screens/`: Contains the application's main screens.
+- `widgets/`: Reusable UI components.
+
+## Screenshots
+
+### Authentication
+
+| Login | Register |
+|:---:|:---:|
+| ![Login](screenshots/login-1.png) | ![Register](screenshots/inscription.png) |
+
+### Movie Discovery
+
+| Homepage | Genre Filtering |
+|:---:|:---:|
+| ![Homepage](screenshots/homepage.png) | ![Genre](screenshots/genre.png) |
+
+### Watchlist
+
+| Add to Watchlist | Watchlist |
+|:---:|:---:|
+| ![Add Button](screenshots/add.png) | ![Watchlist](screenshots/watchlist.png) |
+
+### Navigation Menu
+
+![Navigation Menu](screenshots/menu-1.png)
+
+## Run the Project
+
+1. Get a free API key from [TMDB](https://www.themoviedb.org/settings/api).
+2. Clone the repository.
+3. Open a terminal inside the `movie_app` directory.
+4. Install dependencies:
+
 ```bash
-cd movie_app
 flutter pub get
+```
+
+5. Run the application with your API key:
+
+```bash
 flutter run --dart-define=TMDB_KEY=your_api_key_here
 ```
 
-
 ---
-
-## Screenshots
-
-| Login | Register |
-|---|---|
-| ![Login](screenshots/login-1.png) | ![Inscription](screenshots/inscription.png) |
-
-| HOMEPAGE | GENRE | 
-|---|---|---|
-| ![standart](screenshots/homepage.png) | ![scientifique](screenshots/genre.png) |
-
-| ADD BUTTON | WATCHLIST |
-|---|---|
-| ![add button](screenshots/add.png) | ![watchlist](screenshots/watchlist.png) |
-
-Menu:
-
-![Menu](screenshots/menu.png)
 
 ## Author
 
-Mouad, ENSA Fès
+**Mouad**  
+Engineering Student at ENSA Fès  
+Interested in Software Engineering, Mobile Development and Artificial Intelligence.
