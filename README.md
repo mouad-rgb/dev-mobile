@@ -200,7 +200,7 @@ movie_app/
 
 ### Navigation Menu
 
-![Navigation Menu](screenshots/menu-1.png)
+![Navigation Menu](screenshots/menu-2.png)
 
 ## Run the Project
 
