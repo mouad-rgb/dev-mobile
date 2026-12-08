@@ -56,6 +56,20 @@ calculator/app/src/main/
 3. Run the app on an emulator or a physical device
 4. Log in with `admin` / `1234`
 
+## Screenshots
+
+| Login |
+|---|
+| ![Login](screenshots/login.png) |
+
+| STANDART | SCIENTIFIQUE | GRAPHIQUE |
+|---|---|---|
+| ![standart](screenshots/standart.png) | ![scientifique](screenshots/scientifique.png) | ![graphique](screenshots/graphique.png) |
+
+Menu:
+
+![Menu](screenshots/menu.png)
+
 ---
 
 ## 2. Movie App (Flutter)
@@ -119,9 +133,21 @@ flutter run --dart-define=TMDB_KEY=your_api_key_here
 
 ## Screenshots
 
-```markdown
-![Login](screenshots/login.png)
-```
+| Login | Register |
+|---|---|
+| ![Login](screenshots/login-1.png) | ![Inscription](screenshots/inscription.png) |
+
+| HOMEPAGE | GENRE | 
+|---|---|---|
+| ![standart](screenshots/homepage.png) | ![scientifique](screenshots/genre.png) |
+
+| ADD BUTTON | WATCHLIST |
+|---|---|
+| ![add button](screenshots/add.png) | ![watchlist](screenshots/watchlist.png) |
+
+Menu:
+
+![Menu](screenshots/menu.png)
 
 ## Author
 
