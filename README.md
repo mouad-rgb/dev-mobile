@@ -182,9 +182,13 @@ movie_app/
 
 ### Authentication
 
-| Login | Register |
-|:---:|:---:|
-| ![Login](screenshots/login-1.png) | ![Register](screenshots/inscription.png) |
+## Screenshots
+
+### Authentication & Navigation
+
+| Login | Register | Navigation Menu |
+|:---:|:---:|:---:|
+| ![Login](screenshots/login-1.png) | ![Register](screenshots/inscription.png) | ![Navigation Menu](screenshots/menu-2.png) |
 
 ### Movie Discovery
 
@@ -197,10 +201,6 @@ movie_app/
 | Add to Watchlist | Watchlist |
 |:---:|:---:|
 | ![Add Button](screenshots/add.png) | ![Watchlist](screenshots/watchlist.png) |
-
-### Navigation Menu
-
-![Navigation Menu](screenshots/menu-2.png)
 
 ## Run the Project
 
